@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="160 265 372 210" width="1488" height="840">
+<defs><linearGradient id="or" gradientUnits="userSpaceOnUse" x1="160" y1="265" x2="532" y2="475">
+<stop offset="0" stop-color="#a87a28"/><stop offset=".28" stop-color="#fbe7ab"/><stop offset=".5" stop-color="#c8983f"/><stop offset=".72" stop-color="#fff2c4"/><stop offset="1" stop-color="#a87a28"/></linearGradient></defs>
+<g fill="url(#or)" font-family="Arial, Helvetica, sans-serif" font-weight="bold" font-size="83">
+<rect x="169" y="275" width="11" height="193"/><rect x="428" y="275" width="11" height="193"/>
+<text x="186" y="468" textLength="190" lengthAdjust="spacingAndGlyphs">a mine</text>
+<text x="442" y="468" text-anchor="end" textLength="46" lengthAdjust="spacingAndGlyphs">d</text>
+<text x="446" y="468" textLength="77" lengthAdjust="spacingAndGlyphs">’or</text></g>
+<g fill="none" stroke="url(#or)" stroke-width="4" stroke-linejoin="round">
+<path d="M271 312H327L343 330L299 374L255 330ZM255 330H343M271 312L282 330L299 312L316 330L327 312M282 330L299 374L316 330"/></g>
+</svg>

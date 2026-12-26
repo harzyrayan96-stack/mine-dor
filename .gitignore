@@ -1,0 +1,7 @@
+﻿node_modules/
+.vercel/
+dist/.vercel/
+dist_backup_*/
+*.bak
+*.bak_*
+.env*

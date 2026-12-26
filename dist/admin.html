@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Administration (maquette) · La Mine d'Or</title>
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#000000">
+  <link rel="stylesheet" href="css/styles.css">
+  <script type="module" src="js/admin.js"></script>
+</head>
+<body class="admin">
+  <header class="entete">
+    <p class="logo">Administration</p>
+    <a class="bouton bouton--discret" href="index.html">
+      <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18"><path d="M4 10l8-6 8 6v10H4zM10 20v-6h4v6" /></svg>
+      <span>Voir la vitrine</span>
+    </a>
+  </header>
+
+  <main class="section admin__contenu" id="contenu">
+    <div class="section__tete">
+      <p class="surtitre">Maquette privée</p>
+      <h1>Pièces de la vitrine</h1>
+      <p class="note-maquette">Démonstration sans compte ni mot de passe : les modifications restent dans ce navigateur uniquement.
+        La version en ligne demandera une connexion sécurisée côté serveur.</p>
+    </div>
+
+    <div class="admin__outils">
+      <button class="bouton bouton--or" type="button" id="ajouter">Ajouter une pièce</button>
+      <button class="bouton bouton--contour" type="button" id="exporter">Exporter les données</button>
+      <label class="bouton bouton--contour" for="importer">Importer des données</label>
+      <input class="visuellement-cache" type="file" id="importer" accept="application/json,.json">
+      <button class="bouton bouton--discret" type="button" id="reinitialiser">Réinitialiser la maquette</button>
+    </div>
+
+    <ul class="admin__liste" id="liste"></ul>
+  </main>
+
+  <div class="annonce" id="annonce" role="status" aria-live="polite"></div>
+</body>
+</html>

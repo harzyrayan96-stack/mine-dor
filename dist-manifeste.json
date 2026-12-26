@@ -1,0 +1,205 @@
+{
+  "fichiers": [
+    {
+      "fichier": "assets/fonds/mine-or.webp",
+      "octets": 722912,
+      "sha256": "c7d0c932a7870e8926d59eccca34f0f859105792a6647656595c534a9c231b22"
+    },
+    {
+      "fichier": "assets/fonds/or-eau-doree.webp",
+      "octets": 418064,
+      "sha256": "ab5ab5391358334e418431a91511b6382f18b62e58d1f01ba23b00e0a9ae1812"
+    },
+    {
+      "fichier": "assets/fonds/riviere-claire.webp",
+      "octets": 443454,
+      "sha256": "d969a79ed1bf696396546f27011f91acf2cfc8dab3eee76813dc28ab546ec68a"
+    },
+    {
+      "fichier": "assets/fonds/riviere-or.webp",
+      "octets": 542302,
+      "sha256": "fa3063dfdffc4e4454ba71fd9f245b34e14da3285c0a319a9d98084f9899bd48"
+    },
+    {
+      "fichier": "assets/fonts/cormorant-garamond-latin.woff2",
+      "octets": 37640,
+      "sha256": "d80df8ff5aecd299a61549f9e29ab1ed0b9b05f4ea71d50fe978e07d5240b235"
+    },
+    {
+      "fichier": "assets/fonts/manrope-latin.woff2",
+      "octets": 24532,
+      "sha256": "8c2def024c1bf31aacf3624ae3c4d701269b4ec3dc765c04830839f0d36b2d9e"
+    },
+    {
+      "fichier": "assets/photos/claires-muse/media-generation-pr-pare-photo-bijou-maquette-p-0-405188bd-8aee-4c2f-ba05-ca373fae9da5.webp",
+      "octets": 337866,
+      "sha256": "24d462a94fd361e80ffe690205b58cfe4762ee5a28c66381d1a4f28584513686"
+    },
+    {
+      "fichier": "assets/photos/claires-muse/media-generation-pr-pare-photo-bijou-maquette-p-0-86af0fde-2d80-4756-b0c4-526dfe66d7ac.webp",
+      "octets": 442020,
+      "sha256": "9fcf049a300fa49dbaf0992ba67b940a53f62ca115ffb03ab23558ee0e44041b"
+    },
+    {
+      "fichier": "assets/photos/claires-muse/media-generation-pr-pare-photo-bijou-maquette-p-0-a36e24fd-84d9-4792-b675-b3a4d1068bcb.webp",
+      "octets": 320608,
+      "sha256": "b7ea7087bca460bd9e7323254e24ea2f368ee1742fb8ca81f90681cbd5b7ca28"
+    },
+    {
+      "fichier": "assets/photos/claires-muse/media-generation-pr-pare-photo-bijou-maquette-p-0-a3eeca29-1982-4d79-950b-e4b7649f37af.webp",
+      "octets": 316794,
+      "sha256": "021c5280f5ed1a2f1d6956f7c30b5f6123861e32b3d843f1a6e87c78f7fe5f87"
+    },
+    {
+      "fichier": "assets/photos/vitrine/bague-fleur.webp",
+      "octets": 4168,
+      "sha256": "395df43d39022afd290f0997d7d7956d1d1db2d4e150ae89653295967812861f"
+    },
+    {
+      "fichier": "assets/photos/vitrine/bague-pierre-bleue.webp",
+      "octets": 2270,
+      "sha256": "edd33c9320a56e02c5588804930c70085552e21ac04f3a11844a84442fb1fbcc"
+    },
+    {
+      "fichier": "assets/photos/vitrine/boucles-bague-turquoise.webp",
+      "octets": 4334,
+      "sha256": "5308dccf1e8401054b61c44dfcc35ada2198197582ab24692b07d151eae21d14"
+    },
+    {
+      "fichier": "assets/photos/vitrine/boucles-dorees-pendantes.webp",
+      "octets": 316794,
+      "sha256": "021c5280f5ed1a2f1d6956f7c30b5f6123861e32b3d843f1a6e87c78f7fe5f87"
+    },
+    {
+      "fichier": "assets/photos/vitrine/boucles-dorees-pierre-verte.webp",
+      "octets": 5982,
+      "sha256": "93efd6a422207bc61816bf4cf070328122d868814fc87ad4d75f08b24b5a71c9"
+    },
+    {
+      "fichier": "assets/photos/vitrine/boucles-franges.webp",
+      "octets": 320608,
+      "sha256": "b7ea7087bca460bd9e7323254e24ea2f368ee1742fb8ca81f90681cbd5b7ca28"
+    },
+    {
+      "fichier": "assets/photos/vitrine/boucles-gouttes-dorees.webp",
+      "octets": 6552,
+      "sha256": "f073264af4198807d41fbb2fb56effc70364817afce63eeb969521846a1d33de"
+    },
+    {
+      "fichier": "assets/photos/vitrine/boucles-pierre-bleue.webp",
+      "octets": 337866,
+      "sha256": "24d462a94fd361e80ffe690205b58cfe4762ee5a28c66381d1a4f28584513686"
+    },
+    {
+      "fichier": "assets/photos/vitrine/bracelet-riviere-coussin.webp",
+      "octets": 2432,
+      "sha256": "58fffeb92ddb19ba0559c91e9518a7748d5a809c3220afe642de329b2a073bc6"
+    },
+    {
+      "fichier": "assets/photos/vitrine/bracelet-riviere-fin.webp",
+      "octets": 2470,
+      "sha256": "2cd8e26280a536e7588198b6ab9206e218172ea212da9a81eb950034e281636e"
+    },
+    {
+      "fichier": "assets/photos/vitrine/bracelet-trois-rangs.webp",
+      "octets": 2274,
+      "sha256": "1b8e38eda3e012738e17f55ee1c517a7a9d5a2fb40df29c629f212a96f5d50b0"
+    },
+    {
+      "fichier": "assets/photos/vitrine/collier-perles.webp",
+      "octets": 3274,
+      "sha256": "a6e1c4bc5a8a9e1bb311b6ca7a7622480e754208be7e77eeecadd2d9a3155e92"
+    },
+    {
+      "fichier": "assets/photos/vitrine/creoles-turquoise.webp",
+      "octets": 4262,
+      "sha256": "37330feeb624a2d7141ba5365087c7c48413bb4b0f98a266e397c9a22548b723"
+    },
+    {
+      "fichier": "assets/photos/vitrine/ensemble-solitaire.webp",
+      "octets": 2000,
+      "sha256": "e061cf6c3ffb7b147c46febef29ab316c54d677611573322e9100ee0b7610ed3"
+    },
+    {
+      "fichier": "assets/photos/vitrine/manchette-doree.webp",
+      "octets": 4042,
+      "sha256": "0ccb168b5e7111e8f47a0033fdd3ca25666d6a5698419a4d788d718c29726e4e"
+    },
+    {
+      "fichier": "assets/photos/vitrine/parure-doree.webp",
+      "octets": 7212,
+      "sha256": "dc019c79070993257084ef482a2e82aa7b6460cdb11825d833bf86c3b47826d2"
+    },
+    {
+      "fichier": "assets/video/ambiance-960.mp4",
+      "octets": 368806,
+      "sha256": "092b665b063edcf6bad10c4030f3cc78640b06876f5c6bbc639d3c01e8ba1562"
+    },
+    {
+      "fichier": "assets/video/ambiance-poster.jpg",
+      "octets": 37484,
+      "sha256": "82d4d7aac04d045c157ee17d0759b6b6e110a5492e6846164d8db9c0e30c92ad"
+    },
+    {
+      "fichier": "assets/video/hero-1280.mp4",
+      "octets": 340405,
+      "sha256": "b7086867e10d4b42ea1be80ca6c3dac81dbfa07694d8c6e74e5b44ba9edc7849"
+    },
+    {
+      "fichier": "assets/video/hero-poster-1280.jpg",
+      "octets": 51840,
+      "sha256": "5b99d509ae5588695cce87e88d748efef18326f57d8645ecd92a73bbb4b195b6"
+    },
+    {
+      "fichier": "css/styles.css",
+      "octets": 33743,
+      "sha256": "3251d0c223ef7e14b2e8c9b8bc85bf1a1d2ee42803ec36a670ebcbff95e359f3"
+    },
+    {
+      "fichier": "js/admin.js",
+      "octets": 11305,
+      "sha256": "7a6da4b37d84c908e1e753bf9b92a98d1e2f9bc2a884113b5fb9d8c47702f442"
+    },
+    {
+      "fichier": "js/affichage.js",
+      "octets": 1116,
+      "sha256": "525a20318ae3c2d812041bcc248fe6128168dd0ea12031ab6d1ae922aea16497"
+    },
+    {
+      "fichier": "js/app.js",
+      "octets": 27017,
+      "sha256": "5252d295a0077863e5a43eaed67aa6afc5da2d39fba0c4897bd5e66c5dc31eca"
+    },
+    {
+      "fichier": "js/catalog.js",
+      "octets": 4255,
+      "sha256": "a0a5cfaef1699c7b1fafbc1bfc4aac3463c75a55ba2cdb824ba12c0e5a90f308"
+    },
+    {
+      "fichier": "js/config.js",
+      "octets": 1303,
+      "sha256": "cf9619ec09a43044e304a77dae011b83b42797e9f0fb71a21ce9a1c5f5140195"
+    },
+    {
+      "fichier": "js/gold.js",
+      "octets": 4580,
+      "sha256": "a92e4c18665797e202a55fe426c4133116e5deeeff4b4cb7a1508ad4bd39a048"
+    },
+    {
+      "fichier": "js/store.js",
+      "octets": 7103,
+      "sha256": "571d51c015c1e406d4051a745c02a6476c5793057c13c2079c6952a5defd8f8d"
+    },
+    {
+      "fichier": "js/whatsapp.js",
+      "octets": 1677,
+      "sha256": "94a5917d05ebb472afd7b2555104a8efcd27324329e1566b826efed2e00e941f"
+    },
+    {
+      "fichier": "vercel.json",
+      "octets": 986,
+      "sha256": "96a447817931ddad68b62c0ef3dae2ed59ecfd9366b8b5a59025f77f06a4a503"
+    }
+  ],
+  "total": 5524352
+}

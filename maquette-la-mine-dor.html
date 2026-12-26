@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>La Mine d'Or — maquette d'exemple</title>
+<link rel="stylesheet" href="site.css">
+</head>
+<body data-forme="bague" data-video="hero">
+<p class="avis">Maquette d'exemple par 10JITAL — pas le site officiel. <a href="proposition-10jital.html">Voir notre proposition réseaux sociaux et publicité</a></p>
+
+<header class="hero" id="accueil">
+  <!-- Déposez hero.mp4 (16:9) dans le même dossier que cette page ; hero-mobile.mp4 (9:16) est facultatif -->
+  <video muted loop playsinline aria-hidden="true"></video>
+  <canvas aria-hidden="true"></canvas>
+  <nav class="wrap" style="top:0" aria-label="Navigation principale">
+    <a class="marque" href="maquette-la-mine-dor.html"><img src="logo.svg" alt="La Mine d\'Or"><small>M. Lahlou Mohamed</small></a>
+    <div class="menu"><button type="button" aria-haspopup="true">Menu ▾</button><ul><li><a href="maquette-la-mine-dor.html" aria-current=page>Accueil</a></li><li><a href="bagues.html">Bagues</a></li><li><a href="colliers.html">Colliers</a></li><li><a href="boucles-doreilles.html">Boucles d'oreilles</a></li><li><a href="bracelets.html">Bracelets</a></li><li><a href="alliances.html">Alliances</a></li><li><a href="parures.html">Parures</a></li><li><a href="boutique.html">La boutique</a></li></ul></div>
+  </nav>
+  <div class="wrap">
+    <h1><span>L'éclat de</span><span class="dore">vos grands jours</span></h1>
+    <p>Bijouterie et joaillerie à Casablanca. Choisissez la pièce qui vous ressemble, puis venez l'essayer en boutique.</p>
+    <div class="actions">
+      <a class="btn" href="#atelier">Composer ma demande</a>
+      <a class="btn vide" href="#collections">Découvrir les collections</a>
+    </div>
+  </div>
+</header>
+
+
+<main>
+  <section class="wrap" id="collections">
+    <p class="intro apparait">Une bague pour dire oui. Une parure pour le grand soir. Un bracelet qu'on <em class="dore">transmet</em>.</p>
+    <div class="collections">
+      <article class="carte apparait">
+        <svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="63" r="28"/><circle cx="50" cy="63" r="23"/><path d="M38 24l6-9h12l6 9-12 13zM38 24h24M44 15l6 22 6-22"/></svg>
+        <h3>Bagues</h3><a href="bagues.html">Découvrir</a>
+      </article>
+      <article class="carte apparait">
+        <svg viewBox="0 0 100 100" aria-hidden="true"><path d="M14 12c2 46 20 60 36 60s34-14 36-60"/><path d="M22 14c3 35 16 46 28 46s25-11 28-46"/><path d="M50 72l-9 11 9 13 9-13z"/></svg>
+        <h3>Colliers</h3><a href="colliers.html">Découvrir</a>
+      </article>
+      <article class="carte apparait">
+        <svg viewBox="0 0 100 100" aria-hidden="true"><ellipse cx="50" cy="56" rx="40" ry="24"/><ellipse cx="50" cy="44" rx="40" ry="24"/><ellipse cx="50" cy="50" rx="34" ry="19"/></svg>
+        <h3>Bracelets</h3><a href="bracelets.html">Découvrir</a>
+      </article>
+      <article class="carte apparait">
+        <svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="28" cy="30" r="10"/><path d="M28 40l-12 22 12 16 12-16z"/><circle cx="72" cy="30" r="10"/><path d="M72 40l-12 22 12 16 12-16z"/></svg>
+        <h3>Boucles d'oreilles</h3><a href="boucles-doreilles.html">Découvrir</a>
+      </article>
+      <article class="carte apparait">
+        <svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="38" cy="52" r="25"/><circle cx="62" cy="52" r="25"/></svg>
+        <h3>Alliances</h3><a href="alliances.html">Découvrir</a>
+      </article>
+      <article class="carte apparait">
+        <svg viewBox="0 0 100 100" aria-hidden="true"><path d="M16 10c3 48 18 58 34 58s31-10 34-58"/><path d="M50 68l-10 12 10 14 10-14z"/><path d="M14 66l-7 11 7 10 7-10zM86 66l-7 11 7 10 7-10z"/></svg>
+        <h3>Parures</h3><a href="parures.html">Découvrir</a>
+      </article>
+    </div>
+  </section>
+
+  <section class="atelier" id="atelier">
+    <div class="wrap grille">
+      <form id="demande">
+        <h2>Votre pièce, en trois choix</h2>
+        <fieldset><legend>Je cherche</legend><div class="choix">
+          <input type="radio" name="piece" id="p1" value="une bague" checked><label for="p1">Une bague</label>
+          <input type="radio" name="piece" id="p2" value="une parure"><label for="p2">Une parure</label>
+          <input type="radio" name="piece" id="p3" value="un bracelet"><label for="p3">Un bracelet</label>
+          <input type="radio" name="piece" id="p5" value="des boucles d'oreilles"><label for="p5">Des boucles d'oreilles</label>
+          <input type="radio" name="piece" id="p4" value="un collier"><label for="p4">Un collier</label>
+        </div></fieldset>
+        <fieldset><legend>Pour</legend><div class="choix">
+          <input type="radio" name="occasion" id="o1" value="des fiançailles" checked><label for="o1">Des fiançailles</label>
+          <input type="radio" name="occasion" id="o2" value="un mariage"><label for="o2">Un mariage</label>
+          <input type="radio" name="occasion" id="o3" value="un cadeau"><label for="o3">Un cadeau</label>
+        </div></fieldset>
+        <fieldset><legend>En or</legend><div class="choix">
+          <input type="radio" name="or" id="c1" value="jaune" checked><label for="c1">Jaune</label>
+          <input type="radio" name="or" id="c2" value="blanc"><label for="c2">Blanc</label>
+          <input type="radio" name="or" id="c3" value="rose"><label for="c3">Rose</label>
+        </div></fieldset>
+      </form>
+      <aside class="apercu">
+        <p>Votre message est prêt</p>
+        <blockquote id="message" aria-live="polite">Bonjour, je cherche une bague en or jaune pour des fiançailles.</blockquote>
+        <a class="btn" id="envoyer" target="_blank" rel="noopener" href="https://wa.me/212661327675">Envoyer sur WhatsApp</a>
+      </aside>
+    </div>
+  </section>
+
+  <section class="wrap" id="cours">
+    <h2 class="apparait">Le cours de l'or, <em class="dore">en clair</em></h2>
+    <div class="cours">
+      <div class="apparait">Or 18 carats<strong>— DH/g</strong></div>
+      <div class="apparait">Or 21 carats<strong>— DH/g</strong></div>
+    </div>
+    <p><small>Exemple : les prix s'afficheront ici une fois la source choisie.</small></p>
+  </section>
+
+  <section class="wrap infos" id="boutique">
+    <div class="apparait">
+      <h2>Venez <em class="dore">l'essayer</em></h2>
+      <p>M. Lahlou Mohamed vous accueille. En boutique, prenez le temps de comparer et demandez conseil.</p>
+    </div>
+    <dl class="apparait">
+      <dt>Adresse <span class="confirmer">à confirmer</span></dt>
+      <dd>Résidence Belle Vue, rez-de-chaussée, 6 rue Ibn Yakdane (ex-4 Août), Racine, Casablanca</dd>
+      <dt>Téléphone <span class="confirmer">à confirmer</span></dt>
+      <dd><a href="tel:+212522397416">05 22 39 74 16</a></dd>
+      <dt>Horaires <span class="confirmer">à confirmer</span></dt>
+      <dd>Lundi au vendredi de 10 h à 20 h, samedi de 10 h à 14 h</dd>
+    </dl>
+  </section>
+</main>
+<footer>La Mine d'Or · M. Lahlou Mohamed, Casablanca · Maquette 10JITAL</footer>
+
+<script src="site.js"></script>
+</body>
+</html>

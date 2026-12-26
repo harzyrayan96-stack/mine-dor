@@ -1,0 +1,17 @@
+{
+  "name": "la-mine-dor-maquette",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Maquette du site La Mine d'Or Casablanca (10JITAL). Non déployée.",
+  "scripts": {
+    "serve": "node scripts/serve.mjs",
+    "test": "node --test tests/unit/*.test.mjs",
+    "test:e2e": "playwright test",
+    "captures": "node scripts/captures.mjs"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.10.0",
+    "@playwright/test": "1.64.1"
+  }
+}

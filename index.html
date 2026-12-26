@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>La Mine d'Or · Bijouterie à Casablanca</title>
+  <meta name="description" content="La Mine d'Or, bijouterie à Casablanca : collections, demande personnalisée et cours de l'or indicatif.">
+  <meta name="theme-color" content="#000000">
+  <meta name="robots" content="noindex">
+  <link rel="preload" as="image" href="assets/video/hero-poster-1280.jpg" fetchpriority="high">
+  <link rel="preload" as="font" type="font/woff2" href="assets/fonts/cormorant-garamond-latin.woff2" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="assets/fonts/manrope-latin.woff2" crossorigin>
+  <link rel="stylesheet" href="css/styles.css">
+  <script type="module" src="js/app.js"></script>
+</head>
+<body>
+  <div class="fond-fixe" aria-hidden="true"></div>
+  <a class="lien-evitement" href="#contenu">Aller au contenu</a>
+
+  <header class="entete">
+    <a class="logo" href="#accueil" aria-label="La Mine d'Or, accueil">La Mine d'Or</a>
+    <nav class="entete__nav" aria-label="Navigation principale">
+      <div class="mega-zone" id="mega-zone">
+        <button class="entete__lien" type="button" id="ouvrir-mega" aria-expanded="false" aria-controls="mega">Collections</button>
+        <div class="mega" id="mega" hidden>
+          <div class="mega__interieur">
+            <ul class="apercu__liste" id="mega-liste"></ul>
+            <figure class="mega__photo">
+              <img id="mega-photo" alt="" width="640" height="640" decoding="async">
+              <figcaption id="mega-legende"></figcaption>
+            </figure>
+          </div>
+        </div>
+      </div>
+      <a class="entete__lien" href="#cours" data-si-cours hidden>Cours de l’or</a>
+      <a class="entete__lien" href="#composer">Devis</a>
+      <a class="entete__lien" href="#boutique">Rendez-vous</a>
+    </nav>
+    <button class="bouton bouton--discret" type="button" id="ouvrir-menu" aria-haspopup="dialog" aria-controls="menu">
+      <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20"><path d="M4 7h16M4 12h16M4 17h10" /></svg>
+      <span>Menu</span>
+    </button>
+  </header>
+
+  <dialog class="tiroir" id="menu" aria-label="Menu principal">
+    <div class="tiroir__haut">
+      <p class="tiroir__titre">Menu</p>
+      <button class="bouton bouton--discret" type="button" data-fermer>
+        <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20"><path d="M6 6l12 12M18 6L6 18" /></svg>
+        <span>Fermer</span>
+      </button>
+    </div>
+    <nav aria-label="Sections">
+      <ul class="tiroir__liens">
+        <li><a href="#collections" data-fermer>Collections</a></li>
+        <li><a href="#composer" data-fermer>Composer ma demande</a></li>
+        <li data-si-cours hidden><a href="#cours" data-fermer>Cours de l'or</a></li>
+        <li><a href="#boutique" data-fermer>La boutique</a></li>
+      </ul>
+    </nav>
+  </dialog>
+
+  <main id="contenu">
+    <section class="hero" id="accueil" aria-labelledby="titre-hero">
+      <!-- Vidéo plein cadre, bord à bord, sans bouton. La fenêtre de cadrage s'arrête avant le filigrane ✦. -->
+      <div class="hero__media">
+        <video class="hero__video" id="video-hero" muted playsinline loop preload="metadata"
+               poster="assets/video/hero-poster-1280.jpg" aria-label="Bague solitaire posée sur un pavé mouillé, reflets de la ville">
+          <source src="assets/video/hero-ring.mp4" type="video/mp4">
+        </video>
+      </div>
+      <div class="hero__voile" aria-hidden="true"></div>
+      <div class="hero__texte">
+        <p class="surtitre">Bijouterie · Casablanca</p>
+        <h1 id="titre-hero">L'or, la lumière et le geste juste.</h1>
+        <p class="hero__intro">Parcourez nos pièces, préparez votre demande, puis venez les découvrir en boutique.</p>
+        <div class="hero__actions">
+          <a class="bouton bouton--or" href="#composer">Composer ma demande</a>
+          <a class="bouton bouton--contour" href="#collections">Découvrir les collections</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--fond section--mine" id="collections" aria-labelledby="titre-collections">
+      <div class="section__tete">
+        <p class="surtitre">Vitrine</p>
+        <h2 id="titre-collections">Collections</h2>
+        <p class="note-maquette" data-maquette>Maquette : photos provisoires, remplacées par les originaux de la boutique.</p>
+      </div>
+      <div class="apercu">
+        <ul class="apercu__liste" id="apercu-liste"></ul>
+        <figure class="apercu__photo">
+          <img id="apercu-photo" alt="" width="640" height="640" decoding="async">
+          <figcaption id="apercu-legende"></figcaption>
+        </figure>
+      </div>
+      <form class="recherche" role="search" id="recherche-form">
+        <label class="recherche__champ">
+          <span class="visuellement-cache">Rechercher une pièce</span>
+          <input type="search" id="recherche" placeholder="Rechercher une pièce ou une catégorie" autocomplete="off" aria-controls="suggestions">
+        </label>
+        <ul class="recherche__suggestions" id="suggestions" hidden></ul>
+      </form>
+      <article class="signature" id="signature" aria-label="Pièce signature"></article>
+      <div class="filtres" role="group" aria-label="Filtrer par catégorie" id="filtres"></div>
+      <ul class="vitrine" id="vitrine" aria-live="polite"></ul>
+      <p class="recherche__vide" id="recherche-vide" hidden>Aucune pièce ne correspond à cette recherche. Essayez un autre mot.</p>
+    </section>
+
+    <section class="section section--fond section--riviere" id="boutique" aria-labelledby="titre-boutique">
+      <div class="section__tete">
+        <p class="surtitre">Ambiance</p>
+        <h2 id="titre-boutique">La boutique</h2>
+      </div>
+      <figure class="ambiance">
+        <div class="ambiance__cadre">
+          <video class="ambiance__video" id="video-ambiance" muted playsinline loop preload="none"
+                 poster="assets/video/ambiance-poster.jpg" aria-label="Vidéo d'ambiance : entrée dans une bijouterie">
+            <source src="assets/video/ambiance-960.mp4" type="video/mp4">
+          </video>
+        </div>
+        <figcaption>Aperçu d'ambiance provisoire, en attente des prises de vues de la boutique.</figcaption>
+      </figure>
+      <p class="visite">Toutes nos pièces se découvrent en boutique, sur place. Pas de vente, de paiement ni de livraison en ligne.</p>
+      <div class="infos" id="infos-boutique"></div>
+    </section>
+
+    <section class="section section--bois" id="composer" aria-labelledby="titre-composer">
+      <div class="section__tete">
+        <p class="surtitre">Sur mesure</p>
+        <h2 id="titre-composer">Composer ma demande</h2>
+        <p>Trois choix, puis votre demande est prête à envoyer.</p>
+      </div>
+      <form class="configurateur" id="configurateur" novalidate>
+        <ol class="etapes" id="etapes"></ol>
+        <div class="recap" aria-live="polite">
+          <p class="recap__texte" id="recap">Choisissez une option à chaque étape.</p>
+          <button class="bouton bouton--or" type="submit" id="envoyer-demande" disabled>Préparer ma demande</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="section" id="cours" aria-labelledby="titre-cours" hidden>
+      <div class="section__tete">
+        <p class="surtitre">Indicatif</p>
+        <h2 id="titre-cours">Cours de l'or</h2>
+        <p>Prix du gramme calculé à partir du cours international. <strong>Ce n'est pas le prix pratiqué en boutique.</strong></p>
+      </div>
+      <ul class="cours" id="cours-liste"></ul>
+      <p class="cours__source" id="cours-source"></p>
+    </section>
+  </main>
+
+  <footer class="pied">
+    <div class="pied__reseaux" data-reseaux></div>
+    <p class="pied__mentions"><span data-maquette>Maquette de présentation, non publiée. </span>© 2026 La Mine d'Or, Casablanca.</p>
+    <p class="pied__credit">Site réalisé par 10JITAL</p>
+  </footer>
+
+  <nav class="barre-app" aria-label="Navigation rapide">
+    <a href="#collections"><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z" /></svg><span>Vitrine</span></a>
+    <a href="#composer"><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20"><path d="M12 3l2.6 5.6L20 9.4l-4 4.1 1 5.9-5-2.8-5 2.8 1-5.9-4-4.1 5.4-.8z" /></svg><span>Composer</span></a>
+    <a href="#cours" data-si-cours hidden><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20"><path d="M4 18l5-6 4 3 7-9M4 21h16" /></svg><span>Cours</span></a>
+    <a href="#boutique"><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20"><path d="M4 10l8-6 8 6v10H4zM10 20v-6h4v6" /></svg><span>Boutique</span></a>
+  </nav>
+
+  <dialog class="fiche" id="fiche" aria-labelledby="fiche-nom">
+    <div class="fiche__poignee" aria-hidden="true"></div>
+    <div class="fiche__galerie">
+      <img class="fiche__image" id="fiche-image" alt="" width="206" height="206">
+      <div class="fiche__vignettes" id="fiche-vignettes"></div>
+      <div class="fiche__outils">
+        <button class="bouton bouton--discret" type="button" id="fiche-anime" aria-pressed="false" hidden>
+          <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18"><path d="M4 12a8 8 0 0 1 14-5.3M20 12a8 8 0 0 1-14 5.3M18 3v4h-4M6 21v-4h4" /></svg><span>Vue animée</span>
+        </button>
+        <button class="bouton bouton--discret" type="button" id="fiche-agrandir" hidden>
+          <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" /></svg><span>Agrandir</span>
+        </button>
+      </div>
+    </div>
+    <p class="surtitre" id="fiche-categorie"></p>
+    <h2 id="fiche-nom"></h2>
+    <ul class="signature__details fiche__infos" id="fiche-infos"></ul>
+    <p class="fiche__texte" id="fiche-texte"></p>
+    <div class="fiche__actions" id="fiche-actions"></div>
+    <p class="fiche__annonce" id="fiche-annonce" role="status" aria-live="polite"></p>
+    <button class="bouton bouton--discret fiche__fermer" type="button" data-fermer>
+      <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20"><path d="M6 6l12 12M18 6L6 18" /></svg>
+      <span>Fermer</span>
+    </button>
+  </dialog>
+
+  <dialog class="visionneuse" id="visionneuse" aria-label="Visionneuse photo">
+    <div class="visionneuse__barre">
+      <p class="visionneuse__compteur" id="visionneuse-compteur" aria-live="polite"></p>
+      <button class="bouton bouton--discret" type="button" data-fermer>
+        <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20"><path d="M6 6l12 12M18 6L6 18" /></svg>
+        <span>Fermer</span>
+      </button>
+    </div>
+    <div class="visionneuse__scene">
+      <button class="bouton bouton--contour visionneuse__fleche" type="button" id="visionneuse-precedent">
+        <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20"><path d="M15 5l-7 7 7 7" /></svg><span>Précédente</span>
+      </button>
+      <img id="visionneuse-image" alt="">
+      <button class="bouton bouton--contour visionneuse__fleche" type="button" id="visionneuse-suivant">
+        <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20"><path d="M9 5l7 7-7 7" /></svg><span>Suivante</span>
+      </button>
+    </div>
+  </dialog>
+
+  <div class="annonce" id="annonce" role="status" aria-live="polite"></div>
+</body>
+</html>
