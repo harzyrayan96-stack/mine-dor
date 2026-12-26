@@ -599,3 +599,10 @@ main > section:first-of-type > :not(video),
   position: relative !important;
   z-index: 2 !important;
 }
+body,
+section[id*="collection"], section[class*="collection"],
+section[id*="vitrine"], section[class*="vitrine"] {
+  background-attachment: fixed !important;
+  background-size: cover !important;
+  background-position: center center !important;
+}
