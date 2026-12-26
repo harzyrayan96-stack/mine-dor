@@ -82,6 +82,7 @@ async function principal() {
   await Promise.all((await readdir(DIST)).filter((n) => n !== '.vercel').map((n) => rm(join(DIST, n), { recursive: true, force: true })));
   const source = (d, motif) => readdir(join(RACINE, d)).then((l) => l.filter((n) => motif.test(n)).map((n) => `${d}/${n}`));
   const fichiers = [
+    'index.html', 'admin.html',
     ...await source('css', /\.css$/), ...await source('js', /\.js$/),
     ...await source('assets/photos/claires-muse', /\.webp$/),
     ...await source('assets/fonts', /\.woff2$/), ...await source('assets/video', /\.(mp4|jpg)$/),

@@ -39,53 +39,127 @@ test('réseaux sociaux uniquement en bas de page, jamais dans l’en-tête ni le
   await expect(page.locator('.pied__hashtags')).toContainText('#OrMarocain');
 });
 
-// Repères mesurés dans la vidéo 1280x720 : bague x 770-1128, y 360-560 ; filigrane ✦ à partir de x 1135.
-// La fenêtre affichée (x 152-1130 au bureau, x 760-1130 au téléphone) exclut le filigrane.
-const BAGUE = { x0: 770, y0: 360, x1: 1128, y1: 560 };
-const FILIGRANE = { x0: 1135, y0: 575, x1: 1185, y1: 625 };
+// Film de l'accueil : 1456 x 818. Sur toute la boucle, la bague reste entre x 965 et 1422, y 455 et 705.
+// La version téléphone ne garde que le côté droit du film : les repères se comptent donc depuis le bord droit.
+const FILM = { largeur: 1456, hauteur: 818 };
+const BAGUE = { x0: 965, y0: 455, x1: 1422, y1: 705 };
 
 async function boitesHero(page) {
-  return page.evaluate(([bague, filigrane]) => {
-    const v = document.getElementById('video-hero');
-    const r = v.getBoundingClientRect();
-    const s = r.width / 1280;
-    const versEcran = (b) => ({ x0: r.left + b.x0 * s, y0: r.top + b.y0 * s, x1: r.left + b.x1 * s, y1: r.top + b.y1 * s });
+  await page.waitForFunction(() => document.getElementById('video-hero').readyState >= 1);
+  return page.evaluate(async ([film, bague]) => {
+    await document.fonts.ready;
+    const video = document.getElementById('video-hero');
+    const cadre = document.querySelector('.hero__media').getBoundingClientRect();
+    const r = video.getBoundingClientRect();
+    const echelle = Math.max(r.width / video.videoWidth, r.height / video.videoHeight); // object-fit: cover, calé en bas à droite
+    const x = (v) => r.right - (film.largeur - v) * echelle;
+    const y = (v) => r.bottom - (film.hauteur - v) * echelle;
     const barre = document.querySelector('.barre-app');
     const basUtile = barre && getComputedStyle(barre).display !== 'none' ? barre.getBoundingClientRect().top : innerHeight;
     const textes = [...document.querySelectorAll('.hero__texte > *, .hero__actions > *')]
       .filter((n) => n.getBoundingClientRect().height > 0)
       .map((n) => { const b = n.getBoundingClientRect(); return { nom: n.textContent.trim().slice(0, 25), x0: b.left, y0: b.top, x1: b.right, y1: b.bottom }; });
-    return { bague: versEcran(bague), filigrane: versEcran(filigrane), textes, basUtile, largeur: innerWidth };
-  }, [BAGUE, FILIGRANE]);
+    return {
+      bague: { x0: x(bague.x0), y0: y(bague.y0), x1: x(bague.x1), y1: y(bague.y1) },
+      droiteFilm: r.right,
+      cadre: { largeur: cadre.width, hauteur: cadre.height },
+      textes, basUtile, largeur: innerWidth,
+    };
+  }, [FILM, BAGUE]);
 }
 const chevauche = (a, b) => a.x0 < b.x1 && b.x0 < a.x1 && a.y0 < b.y1 && b.y0 < a.y1;
 
-test('hero plein écran : poster immédiat, bague entière, filigrane hors champ, texte hors de la bague', async ({ page }) => {
-  await expect(page.locator('#video-hero')).toHaveAttribute('poster', /hero-poster-1280\.jpg/);
-  await expect(page.locator('link[rel="preload"][as="image"][href*="hero-poster-1280"]')).toHaveCount(1);
-  const b = await boitesHero(page);
-  const dedans = (x) => x.x0 >= 0 && x.y0 >= 0 && x.x1 <= b.largeur && x.y1 <= b.basUtile;
-  expect(dedans(b.bague), `bague ${JSON.stringify(b.bague)}`).toBe(true);
-  expect(b.filigrane.x0, `filigrane ${JSON.stringify(b.filigrane)}`).toBeGreaterThanOrEqual(b.largeur);
-  // Vidéo plein écran : elle couvre toute la largeur du premier écran.
-  const v = await page.locator('#video-hero').boundingBox();
-  expect(v.x).toBeLessThanOrEqual(0);
-  expect(v.x + v.width).toBeGreaterThanOrEqual(b.largeur);
+function verifierHero(b) {
+  expect(b.cadre.hauteur, 'le cadre du film couvre tout le premier écran').toBeGreaterThanOrEqual(b.basUtile);
+  expect(b.cadre.largeur, 'le cadre du film va d’un bord à l’autre').toBeGreaterThanOrEqual(b.largeur - 1);
+  expect(b.droiteFilm, 'le film est calé à droite, du côté de la bague').toBeCloseTo(b.largeur, 0);
+  const dedans = b.bague.x0 >= 0 && b.bague.y0 >= 0 && b.bague.x1 <= b.largeur && b.bague.y1 <= b.basUtile;
+  expect(dedans, `bague ${JSON.stringify(b.bague)}, écran ${b.largeur} x ${b.basUtile}`).toBe(true);
   for (const t of b.textes) expect(chevauche(t, b.bague), `« ${t.nom} » couvre la bague`).toBe(false);
+}
+
+/** Écart moyen (0 à 255) entre la bague vue à l'écran et la bague dans le film : proche de 0 si rien ne la cache ni ne la voile. */
+async function ecartEcranFilm(page, { x0, y0, x1, y1 }) {
+  const capture = await page.screenshot({ clip: { x: x0, y: y0, width: x1 - x0, height: y1 - y0 } });
+  return page.evaluate(async ([image, film, bague]) => {
+    const vignette = (source, x, y, largeur, hauteur) => {
+      const dessin = Object.assign(document.createElement('canvas'), { width: 48, height: 27 }).getContext('2d');
+      dessin.imageSmoothingQuality = 'high'; // vraie moyenne : sans elle, les détails du pavé faussent la comparaison
+      dessin.drawImage(source, x, y, largeur, hauteur, 0, 0, 48, 27);
+      return dessin.getImageData(0, 0, 48, 27).data;
+    };
+    const ecran = await createImageBitmap(await (await fetch(`data:image/png;base64,${image}`)).blob());
+    const video = document.getElementById('video-hero');
+    const vu = vignette(ecran, 0, 0, ecran.width, ecran.height);
+    const attendu = vignette(video, bague.x0 - (film.largeur - video.videoWidth), bague.y0, bague.x1 - bague.x0, bague.y1 - bague.y0);
+    return vu.reduce((somme, valeur, i) => somme + Math.abs(valeur - attendu[i]), 0) / vu.length;
+  }, [capture.toString('base64'), FILM, BAGUE]);
+}
+
+test('accueil : le film se voit vraiment, il tourne, la bague est entière et sans texte dessus', async ({ page }) => {
+  const video = page.locator('#video-hero');
+  await expect.poll(() => video.evaluate((v) => v.currentTime), 'le film avance').toBeGreaterThan(0.2);
+  const b = await boitesHero(page);
+  verifierHero(b);
+  await video.evaluate((v) => v.pause());
+  const net = await ecartEcranFilm(page, b.bague);
+  await video.evaluate((v) => { v.style.opacity = '.5'; });
+  const voile = await ecartEcranFilm(page, b.bague);
+  expect(net, `écart ${net.toFixed(1)}, et ${voile.toFixed(1)} avec un film à moitié effacé`).toBeLessThan(voile / 3);
 });
 
-for (const [l, h] of [[375, 667], [360, 740], [412, 915], [768, 1024], [1024, 768], [1024, 1366], [1280, 720],
-  [1920, 1080], [2560, 1080], [2560, 1440], [3440, 1440]]) {
-  test(`hero ${l}x${h} : bague entière, filigrane hors champ, sans texte dessus`, async ({ page }, info) => {
+test('accueil : image d’attente présente et préchargée', async ({ page }) => {
+  const affiche = await page.locator('#video-hero').getAttribute('poster');
+  await expect(page.locator(`link[rel="preload"][as="image"][href="${affiche}"]`)).toHaveCount(1);
+  expect((await page.request.get(`/${affiche}`)).status()).toBe(200);
+});
+
+test('accueil : film léger sur téléphone, film large sur ordinateur', async ({ page }, info) => {
+  const attendu = info.project.name === 'mobile' ? 'accueil-bague-mobile.mp4' : 'accueil-bague.mp4';
+  await expect.poll(() => page.locator('#video-hero').evaluate((v) => v.currentSrc.split('/').pop())).toBe(attendu);
+});
+
+test('accueil : téléphone tourné, le film large prend le relais et continue de tourner', async ({ page }, info) => {
+  test.skip(info.project.name !== 'mobile', 'propre au téléphone');
+  await page.setViewportSize({ width: 839, height: 412 });
+  const etat = () => page.locator('#video-hero').evaluate((v) => `${v.currentSrc.split('/').pop()} ${v.paused ? 'arrêté' : 'tourne'}`);
+  await expect.poll(etat).toBe('accueil-bague.mp4 tourne');
+});
+
+test('accueil : mouvement réduit, le film reste sur son image fixe', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.reload();
+  await expect(page.locator('.carte')).toHaveCount(15);
+  await page.waitForTimeout(500);
+  expect(await page.locator('#video-hero').evaluate((v) => v.paused && v.currentTime === 0)).toBe(true);
+});
+
+test('accueil : lecture refusée par le téléphone (économie d’énergie), le film part au premier toucher', async ({ page }, info) => {
+  test.skip(info.project.name !== 'mobile', 'propre au téléphone');
+  await page.addInitScript(() => {
+    const lire = HTMLMediaElement.prototype.play;
+    let touche = false;
+    addEventListener('touchend', () => { touche = true; }, true);
+    HTMLMediaElement.prototype.play = function play() {
+      return touche ? lire.call(this) : Promise.reject(new DOMException('lecture automatique refusée', 'NotAllowedError'));
+    };
+  });
+  await page.reload();
+  await expect(page.locator('.carte')).toHaveCount(15);
+  const enPause = () => page.locator('#video-hero').evaluate((v) => v.paused);
+  expect(await enPause()).toBe(true);
+  await page.locator('#titre-hero').tap();
+  await expect.poll(enPause).toBe(false);
+});
+
+// 390 x 664 et 375 x 548 : iPhone avec les barres de Safari. 844 x 390 : téléphone à l'horizontale.
+for (const [l, h] of [[360, 740], [375, 548], [375, 667], [390, 664], [390, 844], [412, 915], [844, 390], [768, 1024], [1024, 768], [1024, 1366],
+  [1280, 720], [1920, 1080], [2560, 1080], [2560, 1440], [3440, 1440]]) {
+  test(`accueil ${l}x${h} : film plein cadre, bague entière, sans texte dessus`, async ({ page }, info) => {
     test.skip(info.project.name !== 'bureau', 'formats testés une fois');
     await page.setViewportSize({ width: l, height: h });
     await page.reload({ waitUntil: 'domcontentloaded' });
-    await page.locator('#video-hero').evaluate((v) => v.getBoundingClientRect());
-    const b = await boitesHero(page);
-    const dedans = (x) => x.x0 >= 0 && x.y0 >= 0 && x.x1 <= b.largeur && x.y1 <= b.basUtile;
-    expect(dedans(b.bague), `bague ${JSON.stringify(b.bague)}`).toBe(true);
-    expect(b.filigrane.x0, `filigrane ${JSON.stringify(b.filigrane)}`).toBeGreaterThanOrEqual(b.largeur);
-    for (const x of b.textes) expect(chevauche(x, b.bague), `« ${x.nom} » couvre la bague`).toBe(false);
+    verifierHero(await boitesHero(page));
   });
 }
 
@@ -288,8 +362,8 @@ test('serveur local : fichiers hors liste blanche refusés', async ({ request })
   for (const chemin of ['/.claude/settings.local.json', '/assets/photos/originales/jonc-dore.jpg', '/..%2Fla-mine-dor-x%2Fs', '/css', '/%']) {
     expect((await request.get(chemin)).status(), chemin).toBeGreaterThanOrEqual(400);
   }
-  const r = await request.get('/assets/video/hero-1280.mp4', { headers: { Range: 'bytes=-100' } });
+  const r = await request.get('/assets/video/accueil-bague.mp4', { headers: { Range: 'bytes=-100' } });
   expect(r.status()).toBe(206);
   expect((await r.body()).length).toBe(100);
-  expect((await request.get('/assets/video/hero-1280.mp4', { headers: { Range: 'bytes=999999999-' } })).status()).toBe(416);
+  expect((await request.get('/assets/video/accueil-bague.mp4', { headers: { Range: 'bytes=999999999-' } })).status()).toBe(416);
 });

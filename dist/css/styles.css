@@ -73,7 +73,7 @@ p { margin: 0 0 1rem; }
 .entete .logo { white-space: nowrap; font-size: clamp(1.2rem, 5.4vw, 1.55rem); }
 .entete__nav { display: none; align-items: center; gap: 1.6rem; margin-inline: auto; }
 .entete__lien {
-  min-height: var(--cible); padding: .6rem 0; border: 0; background: none; cursor: pointer;
+  display: inline-flex; align-items: center; min-height: var(--cible); padding: .6rem 0; border: 0; background: none; cursor: pointer;
   font: 500 .78rem/1 var(--sans); letter-spacing: .24em; text-transform: uppercase; color: var(--creme-2); text-decoration: none;
 }
 .entete__lien:hover, .entete__lien:focus-visible, .entete__lien[aria-expanded="true"] { color: var(--or-clair); }
@@ -105,40 +105,38 @@ p { margin: 0 0 1rem; }
 .mega__photo { margin: 0; position: relative; height: min(58vh, 520px); overflow: hidden; border-radius: 18px; border: 1px solid var(--filet); background: var(--noir-2); }
 .mega__photo img { width: 100%; height: 100%; object-fit: cover; transition: opacity .5s ease; }
 
-/* ---------- Hero : vidéo plein cadre, bord à bord, sans bouton ----------
-   Source 1280x720 : image utile entre x 152 et x 1130 (bandes noires de part et d'autre) ; bague x 770-1128, y 360-560 ;
-   enseigne « la mine d'or » en haut à droite, en fin de boucle (x 811-1024, y 117-160) ;
-   filigrane ✦ à partir de x 1135 : jamais dans le cadre, puisque la fenêtre s'arrête à x 1130.
-   Téléphone : fenêtre x 760-1130 sur toute la largeur ; la vidéo est calée en bas, la bague reste entière.
-   Bureau : fenêtre x 152-1130 couvrant tout l'écran, centrée. */
+/* ---------- Accueil : film plein cadre, bord à bord, sans bouton ----------
+   Film de 1456 x 818, sans bande noire. Sur toute la boucle : bague x 965-1422, y 455-705 ; enseigne x 975-1230, y 52-175.
+   Il est calé en bas à droite, du côté de la bague, et ne dépasse jamais le premier écran (--haut).
+   Téléphone : ses 526 derniers pixels occupent toute la largeur, sous le texte (la version légère en garde 600, pour les écrans courts).
+   Écran plus large que le film : il garde ses proportions et se fond dans le noir à gauche, derrière le texte. */
 .hero {
-  --s: calc(100vw / 370);
+  --haut: 100vh; --fondu: var(--barre);
   position: relative; isolation: isolate; overflow: hidden; background: transparent;
-  margin-top: -64px; min-height: 100svh; display: flex; flex-direction: column;
+  margin-top: -64px; min-height: var(--haut); display: flex; flex-direction: column;
   padding: 64px 1.25rem 2rem;
 }
-/* La roche sombre sous la bague se dissout doucement dans la photo fixe : fondu long, sans coupure nette. */
+@supports (height: 100svh) { .hero { --haut: 100svh; } }
+/* Sous la bague, le film se dissout doucement dans la photo fixe, sans coupure nette. */
 .hero__media {
-  position: absolute; inset: 0; z-index: -2; overflow: hidden; background: var(--noir);
-  -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 20%, transparent 80%);
-  mask-image: linear-gradient(180deg, #000 0%, #000 20%, transparent 80%);
+  position: absolute; inset: 0 0 auto; height: var(--haut); z-index: -2; overflow: hidden; background: var(--noir);
+  -webkit-mask-image: linear-gradient(#000 calc(100% - var(--fondu)), transparent);
+  mask-image: linear-gradient(#000 calc(100% - var(--fondu)), transparent);
 }
-.hero__video {
-  position: absolute; max-width: none; object-fit: fill; background: transparent;
-  width: calc(var(--s) * 1280); height: calc(var(--s) * 720);
-  left: calc(100% - var(--s) * 1130); top: calc(100% - var(--s) * 720);   /* fenêtre calée à droite : x 1130 au bord droit */
+.hero__video, .hero__media::after {
+  position: absolute; right: 0; bottom: 0;
+  width: min(100%, var(--haut) * 1456 / 818); height: min(100%, 100vw * 818 / 526);
 }
-/* Voile léger à gauche, sous les boutons : transparent en haut des boutons, plus sombre au milieu, transparent en bas. */
-.hero__media::after {
-  content: ""; position: absolute; inset: 0; pointer-events: none;
-  background: radial-gradient(ellipse 55% 24% at 0% 76%, rgb(0 0 0 / .35) 0, rgb(0 0 0 / .15) 50%, rgb(0 0 0 / 0) 100%);
+.hero__video { object-fit: cover; object-position: 100% 100%; }
+/* Le bord du film se fond dans le noir : en haut sur téléphone, derrière le texte, et l'enseigne ne gêne pas la lecture. */
+.hero__media::after { content: ""; pointer-events: none; background: linear-gradient(var(--noir) 8%, transparent 38%); }
+.hero__texte { position: relative; padding: .75rem 0 0; display: flex; flex-direction: column; text-shadow: 0 1px 12px rgb(0 0 0 / .85); }
+/* Voile accroché au texte : il en suit la hauteur, puis laisse le film net autour de la bague. */
+.hero__texte::before {
+  content: ""; position: absolute; z-index: -1; inset: -64px -1.25rem -4rem; pointer-events: none;
+  background: linear-gradient(rgb(0 0 0 / .94) 55%, rgb(0 0 0 / .6) 80%, transparent);
 }
-.hero__voile {
-  position: absolute; top: 0; left: 0; right: 0; height: 48%; z-index: -1; pointer-events: none;
-  background: linear-gradient(180deg, rgb(0 0 0 / .78) 0, rgb(0 0 0 / .62) 38%, rgb(0 0 0 / .25) 55%, rgb(0 0 0 / 0) 64%);
-}
-.hero__texte { padding: .75rem 0 0; display: flex; flex-direction: column; text-shadow: 0 1px 12px rgb(0 0 0 / .85); }
-.hero__texte .bouton { text-shadow: none; }
+.hero__texte .bouton { text-shadow: none; text-align: center; }
 .hero__texte .bouton:not(.bouton--or) { background: rgb(0 0 0 / .55); backdrop-filter: blur(6px); }
 .hero__intro { color: var(--creme); max-width: 34ch; margin-bottom: .75rem; }
 .hero__actions { display: grid; gap: .6rem; margin: 0 0 .75rem; }
@@ -148,8 +146,24 @@ p { margin: 0 0 1rem; }
   .hero__intro { display: none; }
   .hero__actions { grid-auto-flow: column; justify-content: start; gap: .45rem; margin-bottom: .5rem; }
 }
+/* Écran plus large que haut : texte à gauche, film à droite sur toute la hauteur, un peu descendu pour que l'en-tête ne coupe pas l'enseigne. */
+@media (orientation: landscape) {
+  .hero { --fondu: 10%; --film: min(100vw, var(--haut) * 1456 / 818); justify-content: center; }
+  .hero__video { bottom: -3.5%; }
+  /* Bord gauche du film fondu dans le noir, puis voile sous le texte : dans le cadre du film, ils se dissolvent avec lui en bas. */
+  .hero__media::after {
+    inset: 0; width: auto; height: auto;
+    background:
+      linear-gradient(90deg, var(--noir) calc(100% - var(--film)), transparent calc(100% - var(--film) * .7)),
+      linear-gradient(90deg, rgb(0 0 0 / .75), rgb(0 0 0 / .55) min(25rem, 28vw), transparent min(55rem, 62vw));
+  }
+  .hero__texte { padding: 0; max-width: min(560px, 40vw); }
+  .hero__texte::before { content: none; }
+  .hero__actions { display: flex; flex-wrap: wrap; }
+}
+/* Téléphone à l'horizontale : le film s'arrête au-dessus de la barre d'application. */
 @media (max-height: 520px) and (max-width: 959px) {
-  .hero__video { top: calc(50% - var(--s) * 360); }   /* téléphone à l'horizontale : vidéo centrée */
+  .hero { --haut: calc(100svh - var(--barre)); }
 }
 
 /* ---------- Sections ---------- */
@@ -193,6 +207,8 @@ p { margin: 0 0 1rem; }
 
 /* ---------- Recherche : autocomplétion sur les pièces réelles seulement ---------- */
 .recherche { position: relative; margin: 0 0 1.5rem; max-width: 560px; }
+/* Les suggestions s'ouvrent par-dessus les filtres, placés juste après. */
+.section > .recherche { z-index: 2; }
 .recherche__champ input {
   width: 100%; min-height: var(--cible); padding: .7rem 1.1rem; border-radius: 999px;
   border: 1px solid var(--filet); background: rgb(0 0 0 / .6); color: var(--creme); font: inherit;
@@ -376,11 +392,7 @@ p { margin: 0 0 1rem; }
   .entete { padding-inline: 2.5rem; }
   .entete .bouton { padding-inline: .9rem; font-size: .95rem; }
   .entete__nav { display: flex; }
-  .hero { --s: max(calc(100vw / 978), calc(100svh / 720)); justify-content: center; padding: 64px 2.5rem 2rem; }
-  .hero__video { top: calc(50% - var(--s) * 360); }
-  .hero__voile { height: 100%; -webkit-mask-image: linear-gradient(180deg, #000 55%, transparent 80%); mask-image: linear-gradient(180deg, #000 55%, transparent 80%); background: linear-gradient(90deg, rgb(0 0 0 / .82) 0, rgb(0 0 0 / .6) 28%, rgb(0 0 0 / .2) 44%, rgb(0 0 0 / 0) 52%); }
-  .hero__texte { padding: 0; max-width: min(560px, 40vw); }
-  .hero__actions { grid-auto-flow: column; justify-content: start; }
+  .hero { padding: 64px 2.5rem 2rem; }
   .section { padding: 6rem 2.5rem; }
   .section__tete { margin-inline: auto; text-align: center; }
   .section__tete p:not(.surtitre) { margin-inline: auto; }
@@ -407,10 +419,10 @@ p { margin: 0 0 1rem; }
 }
 
 /* Bureau en portrait (tablette) : texte en haut, la bague reste en bas de l'écran. */
-@media (min-width: 960px) and (max-aspect-ratio: 1/1) {
-  .hero { justify-content: flex-start; padding-top: 96px; }
-  .hero__texte { max-width: 760px; }
-  .hero__voile { height: 60%; background: linear-gradient(180deg, rgb(0 0 0 / .78) 0, rgb(0 0 0 / .6) 35%, rgb(0 0 0 / .2) 55%, rgb(0 0 0 / 0) 100%); }
+@media (min-width: 960px) and (orientation: portrait) {
+  .hero { padding-top: 96px; }
+  .hero__texte::before { inset-inline: -2.5rem; }
+  .hero__actions { display: flex; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -450,63 +462,8 @@ p { margin: 0 0 1rem; }
 .admin__actions { display: flex; flex-wrap: wrap; gap: .6rem; }
 .admin .annonce { bottom: 1.5rem; }
 
-/* HERO VIDEO TRANSITION FIX */
-.hero video, .hero-video, video.hero-video, #hero video, .hero__video, .hero-background video, video[poster*="hero"], video.hero-video-fix {
-  position: absolute !important;
-  inset: 0 !important;
-  width: 100% !important;
-  height: 100% !important;
-  object-fit: cover !important;
-  object-position: center center !important;
-  opacity: 0;
-  transition: opacity 1.2s ease-in-out !important;
-  z-index: 0;
-}
-.hero video.is-ready, .hero-video.is-ready, video.hero-video.is-ready, #hero video.is-ready, .hero__video.is-ready, .hero-background video.is-ready, video[poster*="hero"].is-ready, video.hero-video-fix.is-ready {
-  opacity: 1 !important;
-}
 /* POLISH VISUEL CLIENT */
-/* 1. Vidéo Hero toujours visible (annule l'opacity: 0) */
-main > section:first-of-type,
-.hero, #hero {
-  position: relative !important;
-  overflow: hidden !important;
-}
-main > section:first-of-type video,
-.hero video, #hero video,
-video[poster*="hero"], video.hero-video-fix {
-  position: absolute !important;
-  inset: 0 !important;
-  width: 100% !important;
-  height: 100% !important;
-  object-fit: cover !important;
-  object-position: center center !important;
-  opacity: 1 !important;
-  visibility: visible !important;
-  display: block !important;
-  z-index: 0 !important;
-}
-/* Fondu léger uniquement tout en bas de la vidéo */
-main > section:first-of-type::after,
-.hero::after, #hero::after {
-  content: "" !important;
-  position: absolute !important;
-  left: 0 !important;
-  right: 0 !important;
-  bottom: 0 !important;
-  height: 160px !important;
-  background: linear-gradient(to bottom, rgba(12, 10, 8, 0) 0%, #0c0a08 100%) !important;
-  pointer-events: none !important;
-  z-index: 1 !important;
-}
-/* Texte du Hero au-dessus de la vidéo sans casser le position:absolute de la vidéo */
-main > section:first-of-type > :not(video),
-.hero > :not(video), #hero > :not(video) {
-  position: relative;
-  z-index: 2;
-}
-
-/* 2. Photo d'arrière-plan FIXE au défilement */
+/* 1. Photo d'arrière-plan FIXE au défilement */
 body,
 section[id*="collection"], section[class*="collection"],
 section[id*="vitrine"], section[class*="vitrine"],
@@ -538,7 +495,7 @@ section[id*="vitrine"] > *, section[class*="vitrine"] > * {
   z-index: 1;
 }
 
-/* 3. Cases produits plus grandes (3 colonnes) */
+/* 2. Cases produits plus grandes (3 colonnes) */
 [class*="grid"], [class*="catalog"], [class*="cards"] {
   gap: 1.5rem !important;
 }
@@ -553,7 +510,7 @@ section[id*="vitrine"] > *, section[class*="vitrine"] > * {
   }
 }
 
-/* 4. Cases de choix agrandies dans "Composer ma demande" */
+/* 3. Cases de choix agrandies dans "Composer ma demande" */
 [id*="composer"] button,
 [id*="demande"] button,
 [class*="option"],
@@ -565,44 +522,4 @@ section[id*="vitrine"] > *, section[class*="vitrine"] > * {
 [id*="demande"] img {
   min-height: 150px !important;
   object-fit: cover !important;
-}
-/* HERO VIDEO PREMIER PLAN */
-main > section:first-of-type,
-.hero, #hero {
-  position: relative !important;
-  min-height: 100vh !important;
-  overflow: hidden !important;
-  background: transparent !important;
-}
-main > section:first-of-type::after,
-.hero::after, #hero::after {
-  display: none !important;
-  content: none !important;
-}
-main > section:first-of-type video,
-.hero video, #hero video,
-video.hero-video-main {
-  position: absolute !important;
-  inset: 0 !important;
-  width: 100% !important;
-  height: 100% !important;
-  object-fit: cover !important;
-  object-position: center center !important;
-  opacity: 1 !important;
-  visibility: visible !important;
-  display: block !important;
-  z-index: 1 !important;
-  pointer-events: none !important;
-}
-main > section:first-of-type > :not(video),
-.hero > :not(video), #hero > :not(video) {
-  position: relative !important;
-  z-index: 2 !important;
-}
-body,
-section[id*="collection"], section[class*="collection"],
-section[id*="vitrine"], section[class*="vitrine"] {
-  background-attachment: fixed !important;
-  background-size: cover !important;
-  background-position: center center !important;
 }

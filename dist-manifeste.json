@@ -1,6 +1,11 @@
 {
   "fichiers": [
     {
+      "fichier": "admin.html",
+      "octets": 1879,
+      "sha256": "2a695f76f92a7ad5a1d700c8b49131fa0aff21fa1e55d22a1473caed020d60d3"
+    },
+    {
       "fichier": "assets/fonds/mine-or.webp",
       "octets": 722912,
       "sha256": "c7d0c932a7870e8926d59eccca34f0f859105792a6647656595c534a9c231b22"
@@ -131,6 +136,21 @@
       "sha256": "dc019c79070993257084ef482a2e82aa7b6460cdb11825d833bf86c3b47826d2"
     },
     {
+      "fichier": "assets/video/accueil-bague-mobile.mp4",
+      "octets": 1282683,
+      "sha256": "d513809a3c0ee55f783013239bb8485af7849aaedf1e6ba7a048c4aef52e83c1"
+    },
+    {
+      "fichier": "assets/video/accueil-bague.jpg",
+      "octets": 105900,
+      "sha256": "292eaa9b4e61c1afbfc6717896d9183cbfa9ec5113e2dbb0afc181370dddbb9b"
+    },
+    {
+      "fichier": "assets/video/accueil-bague.mp4",
+      "octets": 2865727,
+      "sha256": "2f7c6f6281ce505063320b786422316a68f231361ee6fd0e34c8eb4149a16a87"
+    },
+    {
       "fichier": "assets/video/ambiance-960.mp4",
       "octets": 368806,
       "sha256": "092b665b063edcf6bad10c4030f3cc78640b06876f5c6bbc639d3c01e8ba1562"
@@ -142,8 +162,8 @@
     },
     {
       "fichier": "assets/video/hero-1280.mp4",
-      "octets": 340405,
-      "sha256": "b7086867e10d4b42ea1be80ca6c3dac81dbfa07694d8c6e74e5b44ba9edc7849"
+      "octets": 543902,
+      "sha256": "78834e6fd5c72bb8ac4e825a475c72aff7686d138e42a710010d2bbde4ade091"
     },
     {
       "fichier": "assets/video/hero-poster-1280.jpg",
@@ -151,9 +171,19 @@
       "sha256": "5b99d509ae5588695cce87e88d748efef18326f57d8645ecd92a73bbb4b195b6"
     },
     {
+      "fichier": "assets/video/hero-ring.mp4",
+      "octets": 543902,
+      "sha256": "78834e6fd5c72bb8ac4e825a475c72aff7686d138e42a710010d2bbde4ade091"
+    },
+    {
       "fichier": "css/styles.css",
-      "octets": 33743,
-      "sha256": "3251d0c223ef7e14b2e8c9b8bc85bf1a1d2ee42803ec36a670ebcbff95e359f3"
+      "octets": 35940,
+      "sha256": "1ca020e2735c32f8adb1272b9a9cf20191b028d642c118e57f9594251d8f3832"
+    },
+    {
+      "fichier": "index.html",
+      "octets": 11916,
+      "sha256": "bf944e3f2bcff06e12f11700a2d1396290500edcd246f91a7fb42be0359d4847"
     },
     {
       "fichier": "js/admin.js",
@@ -167,8 +197,8 @@
     },
     {
       "fichier": "js/app.js",
-      "octets": 27017,
-      "sha256": "5252d295a0077863e5a43eaed67aa6afc5da2d39fba0c4897bd5e66c5dc31eca"
+      "octets": 27034,
+      "sha256": "c08575dd125138daf70080289341701d9f408b63e9e8c73ac9d4edace82de410"
     },
     {
       "fichier": "js/catalog.js",
@@ -177,8 +207,8 @@
     },
     {
       "fichier": "js/config.js",
-      "octets": 1303,
-      "sha256": "cf9619ec09a43044e304a77dae011b83b42797e9f0fb71a21ce9a1c5f5140195"
+      "octets": 1325,
+      "sha256": "f4497044292bd8cf885815d7275b7660b600534890c7276e3bf0c4b38d6e25f3"
     },
     {
       "fichier": "js/gold.js",
@@ -201,5 +231,5 @@
       "sha256": "96a447817931ddad68b62c0ef3dae2ed59ecfd9366b8b5a59025f77f06a4a503"
     }
   ],
-  "total": 5524352
+  "total": 10542092
 }

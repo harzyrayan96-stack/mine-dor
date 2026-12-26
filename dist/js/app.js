@@ -448,7 +448,13 @@ function brancherVideo(video) {
     bouton.querySelector('span').textContent = enLecture ? 'Pause' : 'Lecture';
     bouton.setAttribute('aria-label', `${enLecture ? 'Mettre en pause' : 'Lire'} la vidéo`);
   };
-  const lire = () => video.play().catch(() => {}).finally(majBouton);
+  // Économie d'énergie : le téléphone peut refuser la lecture automatique, elle repart alors au premier toucher ou clic.
+  const attendreUnToucher = (erreur) => {
+    if (erreur.name !== 'NotAllowedError') return;
+    ['touchend', 'click'].forEach((geste) => document.addEventListener(geste, reprendre, { once: true }));
+  };
+  const lire = () => video.play().catch(attendreUnToucher).finally(majBouton);
+  const reprendre = () => { if (visible && !pauseVoulue) lire(); };
   bouton?.addEventListener('click', () => {
     pauseVoulue = !video.paused;
     if (pauseVoulue) video.pause(); else lire();
@@ -457,8 +463,11 @@ function brancherVideo(video) {
   video.addEventListener('pause', majBouton);
   new IntersectionObserver(([entree]) => {
     visible = entree.isIntersecting;
-    if (visible && !pauseVoulue) lire(); else if (!visible) video.pause();
+    if (visible) reprendre(); else video.pause();
   }, { threshold: 0.25 }).observe(video);
+  // Téléphone tourné : le navigateur choisit la version du film qui convient au nouvel écran.
+  const versionLarge = video.querySelector('source[media]');
+  if (versionLarge) matchMedia(versionLarge.media).addEventListener('change', () => { video.load(); reprendre(); });
   majBouton();
 }
 
@@ -494,36 +503,3 @@ function demarrer() {
 }
 
 demarrer();
-
-// HERO VIDEO TRANSITION FIX
-(function () {
-  function setupHeroVideo() {
-    document.querySelectorAll('video').forEach(function (v) {
-      var src = (v.currentSrc || v.src || '') + ' ' + (v.getAttribute('poster') || '');
-      if (!/hero/i.test(src)) return;
-      v.muted = true;
-      v.playsInline = true;
-      v.setAttribute('playsinline', '');
-      v.loop = true;
-      v.classList.add('hero-video-fix');
-      var parent = v.parentElement;
-      if (parent && parent !== document.body) {
-        var ps = window.getComputedStyle(parent);
-        if (ps.position === 'static') parent.style.position = 'relative';
-        if (ps.overflow !== 'hidden') parent.style.overflow = 'hidden';
-      }
-      function show() { v.classList.add('is-ready'); }
-      if (v.readyState >= 2) show();
-      ['loadeddata', 'canplay', 'playing'].forEach(function (ev) {
-        v.addEventListener(ev, show);
-      });
-      var p = v.play();
-      if (p && p.catch) p.catch(function () {});
-    });
-  }
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', setupHeroVideo);
-  } else {
-    setupHeroVideo();
-  }
-})();
