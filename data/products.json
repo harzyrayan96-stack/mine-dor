@@ -1,0 +1,206 @@
+﻿[
+  {
+    "id": "lmo-01",
+    "slug": "boucles-pendantes-chandelier-diamants",
+    "name": "Boucles Pendantes Chandelier Diamants",
+    "category": "Boucles d'oreilles",
+    "collection": "Haute Joaillerie",
+    "theme": "dark",
+    "price": "Prix sur demande",
+    "description": "Boucles pendantes ajourées en or blanc, entièrement pavées de pierres blanches taille brillant. Un dessin aérien pensé pour capter la lumière à chaque mouvement.",
+    "images": {
+      "primary": "/images/lmo-01-boucles-chandelier-1.jpg",
+      "hover": "/images/lmo-01-boucles-chandelier-2.jpg",
+      "gallery": [
+        "/images/lmo-01-boucles-chandelier-1.jpg",
+        "/images/lmo-01-boucles-chandelier-2.jpg"
+      ]
+    }
+  },
+  {
+    "id": "lmo-02",
+    "slug": "bague-trois-rangs-pavee-pierre-bleue",
+    "name": "Bague Trois Rangs Pavée & Pierre Bleue",
+    "category": "Bagues",
+    "collection": "Haute Joaillerie",
+    "theme": "dark",
+    "price": "Prix sur demande",
+    "description": "Bague large à trois anneaux entièrement pavés de pierres blanches, sublimée en son centre par une pierre bleue ovale en serti clos.",
+    "images": {
+      "primary": "/images/lmo-02-bague-pierre-bleue-1.jpg",
+      "hover": "/images/lmo-02-bague-pierre-bleue-2.jpg",
+      "gallery": [
+        "/images/lmo-02-bague-pierre-bleue-1.jpg",
+        "/images/lmo-02-bague-pierre-bleue-2.jpg"
+      ]
+    }
+  },
+  {
+    "id": "lmo-03",
+    "slug": "collier-pendentif-khamsa-pave",
+    "name": "Collier Pendentif Khamsa Pavé",
+    "category": "Colliers",
+    "collection": "Haute Joaillerie",
+    "theme": "dark",
+    "price": "Prix sur demande",
+    "description": "Pendentif Khamsa aux arabesques ajourées, entièrement pavé de pierres blanches et suspendu à une chaîne fine.",
+    "images": {
+      "primary": "/images/lmo-03-collier-khamsa-1.jpg",
+      "hover": "/images/lmo-03-collier-khamsa-1.jpg",
+      "gallery": [
+        "/images/lmo-03-collier-khamsa-1.jpg"
+      ]
+    }
+  },
+  {
+    "id": "lmo-04",
+    "slug": "collection-bagues-or-jaune",
+    "name": "Collection Bagues Or Jaune",
+    "category": "Bagues",
+    "collection": "Or Jaune",
+    "theme": "ivory",
+    "price": "Prix sur demande",
+    "description": "Sélection de bagues larges en or jaune : anneaux godronnés, modèle cannelé signature et bague ajourée bordée de pierres blanches.",
+    "images": {
+      "primary": "/images/lmo-04-bagues-or-jaune-1.jpg",
+      "hover": "/images/lmo-04-bagues-or-jaune-1.jpg",
+      "gallery": [
+        "/images/lmo-04-bagues-or-jaune-1.jpg"
+      ]
+    }
+  },
+  {
+    "id": "lmo-05",
+    "slug": "bracelet-jonc-ajoure-pierres-rouges",
+    "name": "Bracelet Jonc Ajouré Pierres Rouges",
+    "category": "Bracelets",
+    "collection": "Or Jaune",
+    "theme": "ivory",
+    "price": "Prix sur demande",
+    "description": "Jonc rigide en or jaune finement travaillé en filigrane ajouré, rythmé sur tout son pourtour de cabochons rouges.",
+    "images": {
+      "primary": "/images/lmo-05-jonc-pierres-rouges-1.jpg",
+      "hover": "/images/lmo-05-jonc-pierres-rouges-2.jpg",
+      "gallery": [
+        "/images/lmo-05-jonc-pierres-rouges-1.jpg",
+        "/images/lmo-05-jonc-pierres-rouges-2.jpg",
+        "/images/lmo-05-jonc-pierres-rouges-3.jpg"
+      ]
+    }
+  },
+  {
+    "id": "lmo-06",
+    "slug": "boucles-pendantes-perles-pierres-vertes",
+    "name": "Boucles Pendantes Perles & Pierres Vertes",
+    "category": "Boucles d'oreilles",
+    "collection": "Or Jaune",
+    "theme": "ivory",
+    "price": "Prix sur demande",
+    "description": "Boucles pendantes en or jaune réunissant une puce losange pavée, une perle blanche, un cône ciselé serti et une sphère verte.",
+    "images": {
+      "primary": "/images/lmo-06-boucles-perles-vertes-1.jpg",
+      "hover": "/images/lmo-06-boucles-perles-vertes-2.jpg",
+      "gallery": [
+        "/images/lmo-06-boucles-perles-vertes-1.jpg",
+        "/images/lmo-06-boucles-perles-vertes-2.jpg",
+        "/images/lmo-06-boucles-perles-vertes-3.jpg"
+      ]
+    }
+  },
+  {
+    "id": "lmo-07",
+    "slug": "creoles-bombees-pavees",
+    "name": "Créoles Bombées Pavées",
+    "category": "Boucles d'oreilles",
+    "collection": "Or Jaune",
+    "theme": "ivory",
+    "price": "Prix sur demande",
+    "description": "Créoles courtes et généreuses en or jaune poli miroir, ponctuées de pierres blanches en serti clos.",
+    "images": {
+      "primary": "/images/lmo-07-creoles-pavees-1.jpg",
+      "hover": "/images/lmo-07-creoles-pavees-2.jpg",
+      "gallery": [
+        "/images/lmo-07-creoles-pavees-1.jpg",
+        "/images/lmo-07-creoles-pavees-2.jpg"
+      ]
+    }
+  },
+  {
+    "id": "lmo-08",
+    "slug": "bracelet-jonc-cannele-signature",
+    "name": "Bracelet Jonc Cannelé Signature",
+    "category": "Bracelets",
+    "collection": "Or Jaune",
+    "theme": "ivory",
+    "price": "Prix sur demande",
+    "description": "Jonc rigide en or à finition cannelée et motifs vis signature, doublé d'un travail intérieur ajouré en nid d'abeille.",
+    "images": {
+      "primary": "/images/lmo-08-jonc-cannele-1.jpg",
+      "hover": "/images/lmo-08-jonc-cannele-2.jpg",
+      "gallery": [
+        "/images/lmo-08-jonc-cannele-1.jpg",
+        "/images/lmo-08-jonc-cannele-2.jpg",
+        "/images/lmo-08-jonc-cannele-3.jpg",
+        "/images/lmo-08-jonc-cannele-4.jpg",
+        "/images/lmo-08-jonc-cannele-5.jpg"
+      ]
+    }
+  },
+  {
+    "id": "lmo-09",
+    "slug": "sautoir-boules-filigranees-or-lisse",
+    "name": "Sautoir Boules Filigranées & Or Lisse",
+    "category": "Colliers",
+    "collection": "Or Jaune",
+    "theme": "ivory",
+    "price": "Prix sur demande",
+    "description": "Sautoir long en or jaune alternant sphères polies miroir et boules en filigrane ajouré, à porter en simple ou double rang.",
+    "images": {
+      "primary": "/images/lmo-09-sautoir-boules-1.jpg",
+      "hover": "/images/lmo-09-sautoir-boules-2.jpg",
+      "gallery": [
+        "/images/lmo-09-sautoir-boules-1.jpg",
+        "/images/lmo-09-sautoir-boules-2.jpg",
+        "/images/lmo-09-sautoir-boules-3.jpg",
+        "/images/lmo-09-sautoir-boules-4.jpg",
+        "/images/lmo-09-sautoir-boules-5.jpg",
+        "/images/lmo-09-sautoir-boules-6.jpg"
+      ]
+    }
+  },
+  {
+    "id": "lmo-10",
+    "slug": "manchette-filigrane-pierre-verte",
+    "name": "Manchette Filigrane Pierre Verte",
+    "category": "Bracelets",
+    "collection": "Héritage Marocain",
+    "theme": "ivory",
+    "price": "Prix sur demande",
+    "description": "Large manchette en or jaune ciselé et filigrané, centrée d'un cabochon vert et munie d'une chaînette de sécurité assortie.",
+    "images": {
+      "primary": "/images/lmo-10-manchette-verte-1.jpg",
+      "hover": "/images/lmo-10-manchette-verte-1.jpg",
+      "gallery": [
+        "/images/lmo-10-manchette-verte-1.jpg"
+      ]
+    }
+  },
+  {
+    "id": "lmo-11",
+    "slug": "manchette-filigrane-pierre-rouge",
+    "name": "Manchette Filigrane Pierre Rouge",
+    "category": "Bracelets",
+    "collection": "Héritage Marocain",
+    "theme": "ivory",
+    "price": "Prix sur demande",
+    "description": "Large manchette en or jaune ajouré à volutes traditionnelles, ornée d'une pierre rouge centrale et de sa chaînette de sécurité sertie.",
+    "images": {
+      "primary": "/images/lmo-11-manchette-rouge-1.jpg",
+      "hover": "/images/lmo-11-manchette-rouge-2.jpg",
+      "gallery": [
+        "/images/lmo-11-manchette-rouge-1.jpg",
+        "/images/lmo-11-manchette-rouge-2.jpg"
+      ]
+    }
+  }
+]

@@ -5,3 +5,7 @@ dist_backup_*/
 *.bak
 *.bak_*
 .env*
+
+_ref-argjendari/
+
+la-mine-dor-photos.zip
