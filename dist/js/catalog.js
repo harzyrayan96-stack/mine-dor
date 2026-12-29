@@ -1,4 +1,4 @@
-// Pièces réelles de La Mine d'Or (photos Facebook détourées, 206 px). Aucun prix : demande par pièce.
+// Pièces réelles de La Mine d'Or. Aucun prix : demande par pièce.
 // Écartées de la maquette (voir rapport) : parure-epis, parure-gouttes (rose collée au bijou),
 // bague-pierre-sombre, pendentif-orne, jonc-fin-serti (reflets roses du fond d'origine).
 // Retirés définitivement (décision du 2026-12-26) : jonc doré et montre noire, ressemblance avec des modèles de marques.
@@ -14,8 +14,21 @@ export const CATEGORIES = Object.freeze([
 
 const piece = (id, nom, categorie, alt) => Object.freeze({ id, nom, categorie, alt, image: `assets/photos/vitrine/${id}.webp` });
 
-// Ordre de vitrine : les six pièces demandées en tête.
 export const PIECES = Object.freeze([
+  // 11 nouvelles créations
+  piece('boucles-chandelier-diamants', 'Boucles chandelier diamants', 'boucles', "Boucles d'oreilles pendantes ajourées en or blanc pavées de pierres blanches"),
+  piece('bague-trois-rangs-pierre-bleue', 'Bague trois rangs pierre bleue', 'bagues', "Bague large à trois anneaux pavés de pierres blanches avec pierre bleue ovale centrale"),
+  piece('collier-pendentif-khamsa', 'Collier pendentif Khamsa pavé', 'colliers', "Pendentif Khamsa ajouré à arabesques pavé de pierres blanches sur chaîne fine"),
+  piece('collection-bagues-or-jaune', 'Collection bagues or jaune', 'bagues', "Sélection de bagues larges en or jaune godronnées, cannelées et ajourées"),
+  piece('jonc-ajoure-pierres-rouges', 'Jonc ajouré pierres rouges', 'bracelets', "Bracelet jonc rigide en or jaune filigrané serti de cabochons rouges"),
+  piece('boucles-perles-pierres-vertes', 'Boucles perles et pierres vertes', 'boucles', "Boucles pendantes en or jaune avec puce pavée, perle blanche, cône ciselé et sphère verte"),
+  piece('creoles-bombees-pavees', 'Créoles bombées pavées', 'boucles', "Créoles courtes bombées en or jaune poli serties de pierres blanches"),
+  piece('jonc-cannele-signature', 'Bracelet jonc cannelé signature', 'bracelets', "Bracelet jonc rigide en or à finition cannelée et intérieur ajouré"),
+  piece('sautoir-boules-filigranees', 'Sautoir boules filigranées', 'colliers', "Sautoir long en or jaune alternant sphères polies et boules en filigrane ajouré"),
+  piece('manchette-filigrane-verte', 'Manchette filigrane pierre verte', 'bracelets', "Large manchette en or jaune ciselé et filigrané avec cabochon vert central"),
+  piece('manchette-filigrane-rouge', 'Manchette filigrane pierre rouge', 'bracelets', "Large manchette en or jaune ajouré à volutes avec pierre rouge centrale"),
+
+  // 15 pièces existantes
   piece('boucles-dorees-pendantes', 'Boucles dorées pendantes', 'boucles', "Paire de boucles d'oreilles dorées pendantes, motif rond ciselé"),
   piece('boucles-pierre-bleue', 'Boucles pierre bleue', 'boucles', "Boucles d'oreilles serties, pierre bleue en goutte"),
   piece('bracelet-riviere-fin', 'Bracelet rivière', 'bracelets', 'Bracelet rivière fin, pierres blanches serties'),
@@ -35,8 +48,8 @@ export const PIECES = Object.freeze([
 
 // Pièce signature (données du propriétaire) : mise en avant en tête de vitrine, hors grille (pas de doublon).
 export const SIGNATURE = Object.freeze({
-  ...piece('parure-doree', 'Parure beldi', 'colliers', 'Parure beldi en or jaune : collier à rosaces serties d\'émeraudes et bracelet'),
-  details: Object.freeze(['Or jaune', 'Serti d\'émeraudes', 'Motif rosace']), // carats : réglés dans l'admin (18 par défaut)
+  ...piece('parure-doree', 'Parure beldi', 'colliers', "Parure beldi en or jaune : collier à rosaces serties d'émeraudes et bracelet"),
+  details: Object.freeze(['Or jaune', "Serti d'émeraudes", 'Motif rosace']),
 });
 
 // Configurateur : trois choix, chacun illustré par une vraie pièce.

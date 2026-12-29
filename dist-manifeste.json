@@ -2,8 +2,8 @@
   "fichiers": [
     {
       "fichier": "admin.html",
-      "octets": 1879,
-      "sha256": "2a695f76f92a7ad5a1d700c8b49131fa0aff21fa1e55d22a1473caed020d60d3"
+      "octets": 1837,
+      "sha256": "9e7562e2ddfde9a877abf14229131e7800d599372ad2a44f39410ca8fd7b57cd"
     },
     {
       "fichier": "assets/fonds/mine-or.webp",
@@ -66,9 +66,19 @@
       "sha256": "edd33c9320a56e02c5588804930c70085552e21ac04f3a11844a84442fb1fbcc"
     },
     {
+      "fichier": "assets/photos/vitrine/bague-trois-rangs-pierre-bleue.webp",
+      "octets": 12382,
+      "sha256": "8539781d7e9acd584637008fc83b85aa482a90077dfc00644bca6b1d4a7a620c"
+    },
+    {
       "fichier": "assets/photos/vitrine/boucles-bague-turquoise.webp",
       "octets": 4334,
       "sha256": "5308dccf1e8401054b61c44dfcc35ada2198197582ab24692b07d151eae21d14"
+    },
+    {
+      "fichier": "assets/photos/vitrine/boucles-chandelier-diamants.webp",
+      "octets": 12030,
+      "sha256": "2f1757129fe95fafe59c9ad2f48898f09f6adfade25d57dd7554e4add4f18520"
     },
     {
       "fichier": "assets/photos/vitrine/boucles-dorees-pendantes.webp",
@@ -91,6 +101,11 @@
       "sha256": "f073264af4198807d41fbb2fb56effc70364817afce63eeb969521846a1d33de"
     },
     {
+      "fichier": "assets/photos/vitrine/boucles-perles-pierres-vertes.webp",
+      "octets": 4772,
+      "sha256": "b124a61e2b836dd05ccf81de5c3f0484b21333b685b66cb1f57978db396e253f"
+    },
+    {
       "fichier": "assets/photos/vitrine/boucles-pierre-bleue.webp",
       "octets": 337866,
       "sha256": "24d462a94fd361e80ffe690205b58cfe4762ee5a28c66381d1a4f28584513686"
@@ -111,9 +126,24 @@
       "sha256": "1b8e38eda3e012738e17f55ee1c517a7a9d5a2fb40df29c629f212a96f5d50b0"
     },
     {
+      "fichier": "assets/photos/vitrine/collection-bagues-or-jaune.webp",
+      "octets": 8324,
+      "sha256": "eb9ded7a2f881dd64f6b752d49a9b3cf4d150871fc0cdac46af79e6946a85d41"
+    },
+    {
+      "fichier": "assets/photos/vitrine/collier-pendentif-khamsa.webp",
+      "octets": 7322,
+      "sha256": "102bf676dddede2afbbac0ae6c6008d2e6ab7a1eb333a43ce617613e14e96425"
+    },
+    {
       "fichier": "assets/photos/vitrine/collier-perles.webp",
       "octets": 3274,
       "sha256": "a6e1c4bc5a8a9e1bb311b6ca7a7622480e754208be7e77eeecadd2d9a3155e92"
+    },
+    {
+      "fichier": "assets/photos/vitrine/creoles-bombees-pavees.webp",
+      "octets": 4694,
+      "sha256": "bc7dc6231b052982b17e8dc1d18370e56885553197be3953f6f580fe4d151ba9"
     },
     {
       "fichier": "assets/photos/vitrine/creoles-turquoise.webp",
@@ -126,14 +156,39 @@
       "sha256": "e061cf6c3ffb7b147c46febef29ab316c54d677611573322e9100ee0b7610ed3"
     },
     {
+      "fichier": "assets/photos/vitrine/jonc-ajoure-pierres-rouges.webp",
+      "octets": 4416,
+      "sha256": "401a3ebc8ba1d72e0573cb079096c92c07762b72c065d29192b4855fc8e9bac4"
+    },
+    {
+      "fichier": "assets/photos/vitrine/jonc-cannele-signature.webp",
+      "octets": 5318,
+      "sha256": "4160fe35f02aae884ce151170b7642fe0b9c36e7ad79d6802e186b737baf88db"
+    },
+    {
       "fichier": "assets/photos/vitrine/manchette-doree.webp",
       "octets": 4042,
       "sha256": "0ccb168b5e7111e8f47a0033fdd3ca25666d6a5698419a4d788d718c29726e4e"
     },
     {
+      "fichier": "assets/photos/vitrine/manchette-filigrane-rouge.webp",
+      "octets": 8978,
+      "sha256": "3d0692a69ceb26e4e16efcb9270f6d1550114c68ef56bd9cb2cc169494203db2"
+    },
+    {
+      "fichier": "assets/photos/vitrine/manchette-filigrane-verte.webp",
+      "octets": 6222,
+      "sha256": "1046b42db681752bd1c932c16f6ed3e7bbe80e2b4c52b7e458cad09782ba1d4a"
+    },
+    {
       "fichier": "assets/photos/vitrine/parure-doree.webp",
       "octets": 7212,
       "sha256": "dc019c79070993257084ef482a2e82aa7b6460cdb11825d833bf86c3b47826d2"
+    },
+    {
+      "fichier": "assets/photos/vitrine/sautoir-boules-filigranees.webp",
+      "octets": 7494,
+      "sha256": "4d2207eda21aa3f87313cce25ea646a1d935eef09ebd217ebc19a1197dcf9c62"
     },
     {
       "fichier": "assets/video/accueil-bague-mobile.mp4",
@@ -142,13 +197,13 @@
     },
     {
       "fichier": "assets/video/accueil-bague.jpg",
-      "octets": 105900,
-      "sha256": "292eaa9b4e61c1afbfc6717896d9183cbfa9ec5113e2dbb0afc181370dddbb9b"
+      "octets": 145074,
+      "sha256": "9546b9c7ab4d46ba9e75f1ef0299cebfacd7e446c913cd9e51b3d3d86d3d6b84"
     },
     {
       "fichier": "assets/video/accueil-bague.mp4",
-      "octets": 2865727,
-      "sha256": "2f7c6f6281ce505063320b786422316a68f231361ee6fd0e34c8eb4149a16a87"
+      "octets": 1159285,
+      "sha256": "e661bacaa807406d43a653c96e454c23f22947ae1795dac216d380b92c911915"
     },
     {
       "fichier": "assets/video/ambiance-960.mp4",
@@ -172,8 +227,8 @@
     },
     {
       "fichier": "assets/video/hero-ring.mp4",
-      "octets": 543902,
-      "sha256": "78834e6fd5c72bb8ac4e825a475c72aff7686d138e42a710010d2bbde4ade091"
+      "octets": 537498,
+      "sha256": "d566aaa69655f4356b1e83695e89d4d8a2c8226d475d982191db61d9bc9050ae"
     },
     {
       "fichier": "css/styles.css",
@@ -202,13 +257,13 @@
     },
     {
       "fichier": "js/catalog.js",
-      "octets": 4255,
-      "sha256": "a0a5cfaef1699c7b1fafbc1bfc4aac3463c75a55ba2cdb824ba12c0e5a90f308"
+      "octets": 5921,
+      "sha256": "e4039b3a5177b1959ae5e96742b98e9aeb0c7319cb75f797c958684dc8b43531"
     },
     {
       "fichier": "js/config.js",
-      "octets": 1325,
-      "sha256": "f4497044292bd8cf885815d7275b7660b600534890c7276e3bf0c4b38d6e25f3"
+      "octets": 1303,
+      "sha256": "cf9619ec09a43044e304a77dae011b83b42797e9f0fb71a21ce9a1c5f5140195"
     },
     {
       "fichier": "js/gold.js",
@@ -231,5 +286,5 @@
       "sha256": "96a447817931ddad68b62c0ef3dae2ed59ecfd9366b8b5a59025f77f06a4a503"
     }
   ],
-  "total": 10542092
+  "total": 8951974
 }
